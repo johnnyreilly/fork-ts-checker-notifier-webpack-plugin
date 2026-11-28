@@ -22,13 +22,13 @@ jobs:
           registry-url: https://registry.npmjs.org/
 
       - name: install
-        run: yarn install --frozen-lockfile
+        run: npm ci
 
       - name: build
-        run: yarn build
+        run: npm run build
 
       - name: test
-        run: yarn test
+        run: npm test
 
       # trusted publishing requires a recent npm
       - run: npm install -g npm@latest

@@ -13,13 +13,13 @@ a build failure. In other words: it will stay silent if everything is fine with 
 
 This plugin requires minimum **fork-ts-checker-webpack-plugin@10**, **TypeScript 7.1**, **webpack 5** and **Node.js 22.22**, see [fork-ts-checker-webpack-plugin](https://github.com/Realytics/fork-ts-checker-webpack-plugin) for minimum requirements.
 
-Use `yarn` to install packages:
-
-    yarn add --dev fork-ts-checker-webpack-plugin fork-ts-checker-notifier-webpack-plugin
-
-Alternatively, use `npm`:
+Use `npm` to install packages:
 
     npm install --save-dev fork-ts-checker-webpack-plugin fork-ts-checker-notifier-webpack-plugin
+
+Alternatively, use `yarn`:
+
+    yarn add --dev fork-ts-checker-webpack-plugin fork-ts-checker-notifier-webpack-plugin
 
 ## Usage
 

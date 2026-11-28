@@ -3,5 +3,5 @@ node_js:
   - '22'
   - '24'
 install:
-  - yarn install
-  - yarn build
+  - npm ci
+  - npm run build

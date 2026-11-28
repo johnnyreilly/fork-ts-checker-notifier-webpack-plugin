@@ -1,5 +1,13 @@
 # Changelog
 
+## v10.0.0-alpha.1
+
+- Update to support `fork-ts-checker-webpack-plugin` v10, which migrates to the TypeScript 7.1 native API
+
+**BREAKING CHANGES**
+
+This drops support for `fork-ts-checker-webpack-plugin` versions < 10 and `node` versions < 22.22 (`fork-ts-checker-webpack-plugin` v10 itself requires TypeScript 7.1 or later) - if you need to use v9 then please use <https://www.npmjs.com/package/fork-ts-checker-notifier-webpack-plugin/v/9.0.0>
+
 ## v9.0.0
 
 - [Update to support `fork-ts-checker-webpack-plugin` v9](https://github.com/johnnyreilly/fork-ts-checker-notifier-webpack-plugin/pull/65)

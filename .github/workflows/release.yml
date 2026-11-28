@@ -30,16 +30,20 @@ jobs:
       - name: test
         run: npm test
 
-      # trusted publishing requires a recent npm
-      - run: npm install -g npm@latest
+      - name: smoke test
+        run: npm run test:smoke
 
-      # prereleases (eg 10.0.0-alpha.1) are published under their prerelease
-      # identifier (eg `alpha`) so that they do not become `latest`
+      # trusted publishing requires a recent npm
+      - run: npm install -g npm@12
+
+      # prereleases are published under their prerelease identifier
+      # (eg 10.0.0-alpha.1 -> `alpha`), or `next` if it is numeric
+      # (eg 10.0.0-0), so that they do not become `latest`
       - name: determine npm dist-tag
         id: dist_tag
         run: |
           version=$(node -p "require('./package.json').version")
-          tag=$(node -p "(require('./package.json').version.match(/-([a-z]+)/i) || [, 'latest'])[1]")
+          tag=$(node -p "const [, pre] = require('./package.json').version.split('+')[0].match(/-(.+)$/) || []; pre === undefined ? 'latest' : (pre.match(/^[a-z]+/i) || ['next'])[0]")
           echo "publishing $version with dist-tag $tag"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 

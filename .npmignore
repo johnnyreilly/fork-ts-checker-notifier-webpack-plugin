@@ -1,9 +1,0 @@
-.vscode
-.github
-.gitattributes
-.gitignore
-.prettierrc
-.dockerignore
-Dockerfile
-index.ts
-index.test.*

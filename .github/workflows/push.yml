@@ -5,19 +5,34 @@ name: build and test
 jobs:
   build_and_test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
     steps:
       - uses: actions/checkout@v7
 
       - name: install node
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
 
       - name: install
         run: npm ci
+
+      - name: format
+        run: npm run format
+
+      - name: lint
+        run: npm run lint
+
+      - name: typecheck
+        run: npm run typecheck
 
       - name: build
         run: npm run build
 
       - name: test
         run: npm test
+
+      - name: smoke test
+        run: npm run test:smoke

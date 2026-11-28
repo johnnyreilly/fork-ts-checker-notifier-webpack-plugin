@@ -4,11 +4,19 @@
   "description": "a notifier for users of fork-ts-checker-webpack-plugin",
   "main": "index.js",
   "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "images",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "build": "tsc --version && tsc",
     "format": "prettier --check .",
-    "lint": "oxlint index.ts index.test.ts",
-    "test": "jest"
+    "lint": "oxlint --type-aware --deny-warnings .",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "jest",
+    "test:smoke": "node smoke-test.js"
   },
   "keywords": [
     "webpack",
@@ -41,6 +49,7 @@
     "fork-ts-checker-webpack-plugin": "10.0.0-alpha.1",
     "jest": "^30.5.2",
     "oxlint": "^1.93.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.1.1",
     "typescript": "7.1.0-beta",
     "webpack": "^5.113.0"

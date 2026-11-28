@@ -8,7 +8,7 @@ This is a prerelease, published under the `alpha` dist-tag: install it with `npm
 - Update `node-notifier` from v10 to v11, which removes its dependency on a vulnerable version of `uuid`
 - The published package now contains only the built plugin, its type definitions, the notification images and documentation; `tsconfig.json` and `.prettierignore` are no longer included
 - Releases are now published with npm trusted publishing and provenance
-- Internal: migrate from yarn to npm, from Jest to Vitest and from ESLint to oxlint; CI runs on node 22 and 24
+- Internal: migrate from yarn to npm, from Jest to Vitest and from ESLint to oxlint; CI runs on node 22, 24 and 26
 
 **BREAKING CHANGES**
 

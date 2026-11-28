@@ -3,7 +3,6 @@
 .gitattributes
 .gitignore
 .prettierrc
-.travis.yml
 .dockerignore
 Dockerfile
 index.ts

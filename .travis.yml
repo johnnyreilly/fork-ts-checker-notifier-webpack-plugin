@@ -1,7 +1,0 @@
-language: node_js
-node_js:
-  - '22'
-  - '24'
-install:
-  - npm ci
-  - npm run build

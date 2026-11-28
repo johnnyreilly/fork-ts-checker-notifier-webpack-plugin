@@ -17,9 +17,9 @@ Use `npm` to install packages:
 
     npm install --save-dev fork-ts-checker-webpack-plugin fork-ts-checker-notifier-webpack-plugin
 
-Alternatively, use `yarn`:
+Alternatively, use `pnpm`:
 
-    yarn add --dev fork-ts-checker-webpack-plugin fork-ts-checker-notifier-webpack-plugin
+    pnpm add --save-dev fork-ts-checker-webpack-plugin fork-ts-checker-notifier-webpack-plugin
 
 ## Usage
 

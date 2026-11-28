@@ -1,5 +1,5 @@
-// Smoke test against the real fork-ts-checker-webpack-plugin, run in plain
-// node (outside Jest, which cannot load the checker's ESM-only dependencies).
+// Smoke test of the built `index.js` against the real
+// fork-ts-checker-webpack-plugin, run in plain node as a consumer would load it.
 // Requires `npm run build` to have been run first.
 const assert = require('node:assert');
 const webpack = require('webpack');

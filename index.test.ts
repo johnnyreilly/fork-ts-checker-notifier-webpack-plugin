@@ -1,9 +1,6 @@
+import { describe, expect, test } from 'vitest';
 import ForkTsCheckerNotifierWebpackPlugin from './index';
 import type { Issue } from 'fork-ts-checker-webpack-plugin/lib/issue';
-
-// The tests only exercise `buildNotification`, so the real plugin (and its
-// ESM-only dependencies, which Jest cannot `require`) does not need loading.
-jest.mock('fork-ts-checker-webpack-plugin', () => ({}));
 
 const error: Issue = {
   code: 'code',

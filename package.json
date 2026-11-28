@@ -15,7 +15,7 @@
     "format": "prettier --check .",
     "lint": "oxlint --type-aware --deny-warnings .",
     "typecheck": "tsc -p tsconfig.test.json",
-    "test": "jest",
+    "test": "vitest run",
     "test:smoke": "node smoke-test.js"
   },
   "keywords": [
@@ -40,35 +40,18 @@
     "node-notifier": "^10.0.1"
   },
   "devDependencies": {
-    "@swc/core": "^1.16.22",
-    "@swc/jest": "^0.2.39",
-    "@types/jest": "^30.0.0",
     "@types/node": "^22.20.7",
     "@types/node-notifier": "^8.0.5",
     "@types/tapable": "^2.2.7",
     "fork-ts-checker-webpack-plugin": "10.0.0-alpha.1",
-    "jest": "^30.5.2",
     "oxlint": "^1.93.0",
     "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.1.1",
     "typescript": "7.1.0-beta",
+    "vitest": "^5.1.2",
     "webpack": "^5.113.0"
   },
   "peerDependencies": {
     "fork-ts-checker-webpack-plugin": "^10.0.0-alpha.1"
-  },
-  "jest": {
-    "transform": {
-      "^.+\\.tsx?$": "@swc/jest"
-    },
-    "testRegex": "(/__tests__/.*|(\\.|/)(test|spec))\\.(jsx?|tsx?)$",
-    "moduleFileExtensions": [
-      "ts",
-      "tsx",
-      "js",
-      "jsx",
-      "json",
-      "node"
-    ]
   }
 }

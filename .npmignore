@@ -8,4 +8,3 @@
 Dockerfile
 index.ts
 index.test.*
-types/NormalizedMessage.ts

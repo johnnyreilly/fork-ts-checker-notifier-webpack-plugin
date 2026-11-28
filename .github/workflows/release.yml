@@ -1,0 +1,49 @@
+on:
+  release:
+    types: [published]
+
+name: build, test and publish
+
+# Permission to generate an OIDC token for trusted publishing to npm
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build_test_and_publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: install node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org/
+
+      - name: install
+        run: yarn install --frozen-lockfile
+
+      - name: build
+        run: yarn build
+
+      - name: test
+        run: yarn test
+
+      # trusted publishing requires a recent npm
+      - run: npm install -g npm@latest
+
+      # prereleases (eg 10.0.0-alpha.1) are published under their prerelease
+      # identifier (eg `alpha`) so that they do not become `latest`
+      - name: determine npm dist-tag
+        id: dist_tag
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag=$(node -p "(require('./package.json').version.match(/-([a-z]+)/i) || [, 'latest'])[1]")
+          echo "publishing $version with dist-tag $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - run: npm publish --tag ${{ steps.dist_tag.outputs.tag }}
+        env:
+          NPM_CONFIG_PROVENANCE: true
+        # NODE_AUTH_TOKEN is not needed: publishing uses npm trusted publishing (OIDC)

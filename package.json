@@ -25,7 +25,7 @@
     "notifier"
   ],
   "engines": {
-    "node": "^22.22.0 || >=24.11.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "author": "John Reilly <johnny_reilly@hotmail.com>",
   "license": "MIT",
@@ -37,12 +37,11 @@
     "url": "https://github.com/johnnyreilly/fork-ts-checker-notifier-webpack-plugin/issues"
   },
   "dependencies": {
-    "node-notifier": "^10.0.1"
+    "node-notifier": "^11.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
     "@types/node-notifier": "^8.0.5",
-    "@types/tapable": "^2.2.7",
     "fork-ts-checker-webpack-plugin": "10.0.0-alpha.1",
     "oxlint": "^1.93.0",
     "oxlint-tsgolint": "^7.0.2009",

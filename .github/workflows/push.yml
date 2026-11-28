@@ -5,22 +5,64 @@ name: build and test
 jobs:
   build_and_test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24, 26]
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
 
       - name: install node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
-          node-version: 16
-
-      - name: upgrade yarn
-        run: npm install yarn -g
+          node-version: ${{ matrix.node-version }}
 
       - name: install
-        run: yarn install
+        run: npm ci
+
+      - name: format
+        run: npm run format
+
+      - name: lint
+        run: npm run lint
+
+      - name: typecheck
+        run: npm run typecheck
 
       - name: build
-        run: yarn build
+        run: npm run build
 
       - name: test
-        run: yarn test
+        run: npm test
+
+      - name: smoke test
+        run: npm run test:smoke
+
+  # fork-ts-checker-webpack-plugin v9 is still supported; check the built
+  # plugin against it (the main job runs against v10)
+  checker_v9:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: install node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: install
+        run: npm ci
+
+      - name: build
+        run: npm run build
+
+      - name: install fork-ts-checker-webpack-plugin v9
+        run: npm install --no-save fork-ts-checker-webpack-plugin@9 typescript@5
+
+      - name: test
+        run: npm test
+
+      - name: smoke test
+        run: npm run test:smoke

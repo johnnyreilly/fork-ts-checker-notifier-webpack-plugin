@@ -1,25 +1,25 @@
 # fork-ts-checker-notifier-webpack-plugin
 
 [![npm Version](https://img.shields.io/npm/v/fork-ts-checker-notifier-webpack-plugin.svg)](https://www.npmjs.com/package/fork-ts-checker-notifier-webpack-plugin)
-[![build](https://travis-ci.com/johnnyreilly/fork-ts-checker-notifier-webpack-plugin.svg?branch=master)](https://travis-ci.com/johnnyreilly/fork-ts-checker-notifier-webpack-plugin/)
+[![build](https://github.com/johnnyreilly/fork-ts-checker-notifier-webpack-plugin/actions/workflows/push.yml/badge.svg?branch=main)](https://github.com/johnnyreilly/fork-ts-checker-notifier-webpack-plugin/actions/workflows/push.yml)
 [![node version](https://img.shields.io/node/v/fork-ts-checker-notifier-webpack-plugin.svg)](https://www.npmjs.com/package/fork-ts-checker-notifier-webpack-plugin)
 
-This is a [webpack](http://webpack.github.io/) plugin that uses the [node-notifier](https://github.com/mikaelbr/node-notifier) package to display build status system notifications to the user. It's purpose is to work with the [fork-ts-checker-webpack-plugin](https://github.com/Realytics/fork-ts-checker-webpack-plugin). This deliberately has a similar API as the excellent [webpack-notifier](https://github.com/Turbo87/webpack-notifier) plugin. If you are not using fork-ts-checker-webpack-plugin and you want system notifications then you probably want webpack-notifier.
+This is a [webpack](http://webpack.github.io/) plugin that uses the [node-notifier](https://github.com/mikaelbr/node-notifier) package to display build status system notifications to the user. It's purpose is to work with the [fork-ts-checker-webpack-plugin](https://github.com/TypeStrong/fork-ts-checker-webpack-plugin). This deliberately has a similar API as the excellent [webpack-notifier](https://github.com/Turbo87/webpack-notifier) plugin. If you are not using fork-ts-checker-webpack-plugin and you want system notifications then you probably want webpack-notifier.
 
 The plugin will notify you about the first run (success/fail), all failed runs and the first successful run after recovering from
 a build failure. In other words: it will stay silent if everything is fine with your build.
 
 ## Installation
 
-This plugin requires minimum **fork-ts-checker-webpack-plugin@6**, **webpack 4**, see [fork-ts-checker-webpack-plugin](https://github.com/Realytics/fork-ts-checker-webpack-plugin) for minimum requirements.
+This plugin supports **fork-ts-checker-webpack-plugin@9** and **fork-ts-checker-webpack-plugin@10**, and requires minimum **Node.js 22.22.2**. The TypeScript and webpack versions you need depend on which version of fork-ts-checker-webpack-plugin you use (v10 requires TypeScript 7.1 and webpack 5.11), see [fork-ts-checker-webpack-plugin](https://github.com/TypeStrong/fork-ts-checker-webpack-plugin) for minimum requirements.
 
-Use `yarn` to install packages:
-
-    yarn add --dev fork-ts-checker-webpack-plugin fork-ts-checker-notifier-webpack-plugin
-
-Alternatively, use `npm`:
+Use `npm` to install packages:
 
     npm install --save-dev fork-ts-checker-webpack-plugin fork-ts-checker-notifier-webpack-plugin
+
+Alternatively, use `pnpm`:
+
+    pnpm add --save-dev fork-ts-checker-webpack-plugin fork-ts-checker-notifier-webpack-plugin
 
 ## Usage
 

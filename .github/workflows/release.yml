@@ -4,30 +4,50 @@ on:
 
 name: build, test and publish
 
+# Permission to generate an OIDC token for trusted publishing to npm
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   build_test_and_publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v7
 
       - name: install node
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
-          node-version: 16
+          node-version: 24
           registry-url: https://registry.npmjs.org/
 
-      - name: upgrade yarn
-        run: npm install yarn -g
-
       - name: install
-        run: yarn install
+        run: npm ci
 
       - name: build
-        run: yarn build
+        run: npm run build
 
       - name: test
-        run: yarn test
+        run: npm test
 
-      - run: npm publish
+      - name: smoke test
+        run: npm run test:smoke
+
+      # trusted publishing requires a recent npm
+      - run: npm install -g npm@12
+
+      # prereleases are published under their prerelease identifier
+      # (eg 10.0.0-alpha.1 -> `alpha`), or `next` if it is numeric
+      # (eg 10.0.0-0), so that they do not become `latest`
+      - name: determine npm dist-tag
+        id: dist_tag
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag=$(node -p "const [, pre] = require('./package.json').version.split('+')[0].match(/-(.+)$/) || []; pre === undefined ? 'latest' : (pre.match(/^[a-z]+/i) || ['next'])[0]")
+          echo "publishing $version with dist-tag $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - run: npm publish --tag ${{ steps.dist_tag.outputs.tag }}
         env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_AUTH_TOKEN}}
+          NPM_CONFIG_PROVENANCE: true
+        # NODE_AUTH_TOKEN is not needed: publishing uses npm trusted publishing (OIDC)

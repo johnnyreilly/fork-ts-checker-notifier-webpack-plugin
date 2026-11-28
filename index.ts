@@ -98,7 +98,6 @@ class ForkTsCheckerNotifierWebpackPlugin {
   };
 
   apply(compiler: Compiler) {
-    // webpack 4+
     try {
       forkTsCheckerWebpackPlugin
         .getCompilerHooks(compiler)

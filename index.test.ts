@@ -1,5 +1,6 @@
+import { describe, expect, test } from 'vitest';
 import ForkTsCheckerNotifierWebpackPlugin from './index';
-import { Issue } from 'fork-ts-checker-webpack-plugin/lib/issue';
+import type { Issue } from 'fork-ts-checker-webpack-plugin/lib/issue';
 
 const error: Issue = {
   code: 'code',

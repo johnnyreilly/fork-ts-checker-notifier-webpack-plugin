@@ -1,5 +1,19 @@
 # Changelog
 
+## v10.0.0-alpha.1
+
+This is a prerelease, published under the `alpha` dist-tag: install it with `npm install --save-dev fork-ts-checker-notifier-webpack-plugin@alpha`
+
+- Add support for [`fork-ts-checker-webpack-plugin` v10](https://github.com/TypeStrong/fork-ts-checker-webpack-plugin/pull/899), which migrates to the TypeScript 7.1 native API ([#78](https://github.com/johnnyreilly/fork-ts-checker-notifier-webpack-plugin/pull/78)). `fork-ts-checker-webpack-plugin` v9 is still supported
+- Update `node-notifier` from v10 to v11, which removes its dependency on a vulnerable version of `uuid`
+- The published package now contains only the built plugin, its type definitions, the notification images and documentation; `tsconfig.json` and `.prettierignore` are no longer included
+- Releases are now published with npm trusted publishing and provenance
+- Internal: migrate from yarn to npm, from Jest to Vitest and from ESLint to oxlint; CI runs on node 22, 24 and 26
+
+**BREAKING CHANGES**
+
+This drops support for `node` versions outside `^22.22.2 || ^24.15.0 || >=26.0.0` - if you need to use an older version of `node` then please use <https://www.npmjs.com/package/fork-ts-checker-notifier-webpack-plugin/v/9.0.0>
+
 ## v9.0.0
 
 - [Update to support `fork-ts-checker-webpack-plugin` v9](https://github.com/johnnyreilly/fork-ts-checker-notifier-webpack-plugin/pull/65)

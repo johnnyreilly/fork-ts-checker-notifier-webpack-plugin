@@ -1,21 +1,20 @@
-FROM node:16
+FROM node:24
 
 WORKDIR /fork-ts-checker-notifier-webpack-plugin
 
 # install packages
-COPY package.json yarn.lock /fork-ts-checker-notifier-webpack-plugin/
-RUN yarn
+COPY package.json package-lock.json ./
+RUN npm ci
 
 # build
-COPY .npmignore index.ts tsconfig.json CHANGELOG.md LICENSE.md README.md /fork-ts-checker-notifier-webpack-plugin/
-COPY images /fork-ts-checker-notifier-webpack-plugin/images/
-COPY types /fork-ts-checker-notifier-webpack-plugin/types/
-RUN yarn build
+COPY index.ts tsconfig.json ./
+COPY images ./images/
+RUN npm run build
 
 # tests
-COPY index.test.ts /fork-ts-checker-notifier-webpack-plugin/
-# RUN yarn test
+COPY index.test.ts ./
+CMD ["npm", "test"]
 
 # build and run tests with:
-# docker build -t fork-ts-checker-notifier-webpack-plugin . 
-# docker run -it fork-ts-checker-notifier-webpack-plugin yarn test
+# docker build -t fork-ts-checker-notifier-webpack-plugin .
+# docker run -it fork-ts-checker-notifier-webpack-plugin

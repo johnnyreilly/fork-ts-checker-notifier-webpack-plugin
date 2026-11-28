@@ -4,8 +4,8 @@
     "strict": true,
     "esModuleInterop": true,
     "module": "commonjs",
-    "moduleResolution": "node",
-    "declaration": true
+    "declaration": true,
+    "types": ["node"]
   },
   "files": ["index.ts"]
 }

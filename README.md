@@ -11,7 +11,7 @@ a build failure. In other words: it will stay silent if everything is fine with 
 
 ## Installation
 
-This plugin requires minimum **fork-ts-checker-webpack-plugin@10**, **TypeScript 7.1**, **webpack 5.11** and **Node.js 22.22.2**, see [fork-ts-checker-webpack-plugin](https://github.com/TypeStrong/fork-ts-checker-webpack-plugin) for minimum requirements.
+This plugin supports **fork-ts-checker-webpack-plugin@9** and **fork-ts-checker-webpack-plugin@10**, and requires minimum **Node.js 22.22.2**. The TypeScript and webpack versions you need depend on which version of fork-ts-checker-webpack-plugin you use (v10 requires TypeScript 7.1 and webpack 5.11), see [fork-ts-checker-webpack-plugin](https://github.com/TypeStrong/fork-ts-checker-webpack-plugin) for minimum requirements.
 
 Use `npm` to install packages:
 

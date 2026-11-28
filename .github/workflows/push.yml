@@ -36,3 +36,30 @@ jobs:
 
       - name: smoke test
         run: npm run test:smoke
+
+  # fork-ts-checker-webpack-plugin v9 is still supported; check the built
+  # plugin against it (the main job runs against v10)
+  checker_v9:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: install node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: install
+        run: npm ci
+
+      - name: build
+        run: npm run build
+
+      - name: install fork-ts-checker-webpack-plugin v9
+        run: npm install --no-save fork-ts-checker-webpack-plugin@9 typescript@5
+
+      - name: test
+        run: npm test
+
+      - name: smoke test
+        run: npm run test:smoke
